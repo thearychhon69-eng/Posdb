@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📋 បញ្ជីការបញ្ជាទិញ — POS System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-soft: #eff6ff;
+            --success: #10b981;
+            --success-soft: #ecfdf5;
+            --danger: #ef4444;
+            --danger-soft: #fef2f2;
+            --warning: #f59e0b;
+            --warning-soft: #fffbeb;
+            --bg-gray: #f1f5f9;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * { box-sizing: border-box; }
+
+        body { 
+            font-family: 'Kantumruy Pro', sans-serif; 
+            max-width: 1200px; margin: 0 auto; padding: 30px 20px; 
+            background: var(--bg-gray); color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .header-area {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 30px;
+        }
+
+        h1 { font-size: 1.8rem; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 10px; }
+
+        /* --- Navigation --- */
+        nav { 
+            background: white; padding: 8px 20px; border-radius: 14px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03); margin-bottom: 25px;
+            display: flex; align-items: center; justify-content: space-between;
+            border: 1px solid white;
+        }
+        
+        .nav-links { display: flex; gap: 5px; }
+        .nav-links a { 
+            padding: 10px 16px; color: var(--text-muted); text-decoration: none; 
+            font-weight: 600; border-radius: 10px; transition: 0.3s; font-size: 0.95rem;
+        }
+        .nav-links a:hover { background: var(--bg-gray); color: var(--primary); }
+        .nav-links a.active { background: var(--primary-soft); color: var(--primary); }
+
+        /* --- Stats Row --- */
+        .stats-bar {
+            background: #fff; border-radius: 12px; padding: 15px 20px;
+            margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;
+            border: 1px solid var(--border);
+        }
+
+        /* --- Table Styling --- */
+        .card {
+            background: white; border-radius: 16px; overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05); border: 1px solid var(--border);
+        }
+        
+        table { width: 100%; border-collapse: collapse; }
+        
+        thead { background: #f8fafc; }
+        th { 
+            padding: 18px 20px; font-weight: 700; color: var(--text-muted);
+            text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        td { padding: 16px 20px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+        tr:nth-child(even) { background-color: #fafbfc; }
+        tr:hover { background-color: #f1f7ff; }
+
+        /* --- Status Badges --- */
+        .badge { 
+            padding: 5px 12px; border-radius: 8px; font-size: 0.8rem; 
+            font-weight: 700; display: inline-flex; align-items: center; gap: 6px;
+        }
+        .badge-open { background: var(--warning-soft); color: var(--warning); } 
+        .badge-paid { background: var(--success-soft); color: var(--success); } 
+        .badge-cancelled { background: var(--danger-soft); color: var(--danger); }
+
+        /* --- Buttons --- */
+        .btn {
+            padding: 8px 16px; border-radius: 8px; font-weight: 600; font-size: 0.85rem;
+            text-decoration: none; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px;
+            cursor: pointer; border: none; font-family: inherit;
+        }
+
+        .btn-manage { color: var(--primary); background: var(--primary-soft); }
+        .btn-manage:hover { background: var(--primary); color: white; }
+
+        .btn-print { background: #f8fafc; border: 1px solid var(--border); color: var(--text-muted); }
+        .btn-print:hover { border-color: var(--primary); color: var(--primary); }
+
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(37,99,235,0.2); }
+
+        .logout-btn { 
+            background: #f1f5f9; color: var(--text-muted); 
+            padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; border: none;
+        }
+        .logout-btn:hover { background: var(--danger); color: white; }
+
+        .empty-state {
+            text-align: center; padding: 60px 20px; color: var(--text-muted);
+        }
+
+        /* --- Print Mode --- */
+        @media print {
+            nav, .btn, .logout-btn, .header-area button, th:last-child, td:last-child { display: none !important; }
+            body { background: white; padding: 0; }
+            .card { border: 1px solid #000; box-shadow: none; border-radius: 0; }
+            th { background: #f0f0f0 !important; color: #000 !important; border: 1px solid #000; }
+            td { border: 1px solid #eee; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-area">
+        <h1>📑 បញ្ជីការបញ្ជាទិញ</h1>
+        <button onclick="window.print()" class="btn btn-primary">
+            🖨️ បោះពុម្ពបញ្ជីសរុប
+        </button>
+    </div>
+
+    <nav>
+        <div class="nav-links">
+            <a href="{% url 'product_list' %}">📦 ផលិតផល</a>
+            <a href="{% url 'order_list' %}" class="active">📑 ការបញ្ជាទិញ</a>
+            <a href="{% url 'create_order' %}">➕ បង្កើតថ្មី</a>
+            <a href="{% url 'sales_report' %}" style="color: var(--success);">📊 របាយការណ៍</a>
+            <a href="/admin/">⚙️ Admin</a>
+        </div>
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <span style="font-size: 0.9rem; color: var(--text-muted);">សួស្តី, <strong>{{ request.user.username }}</strong></span>
+            <form method="post" action="{% url 'logout' %}" style="display:inline">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">ចាកចេញ</button>
+            </form>
+        </div>
+    </nav>
+
+    <div class="stats-bar">
+        <div style="font-size: 0.95rem;">
+            បង្ហាញការបញ្ជាទិញសរុប: <strong style="color: var(--primary); font-size: 1.1rem;">{{ orders|length }}</strong>
+        </div>
+        <div style="color: var(--text-muted); font-size: 0.85rem;">
+            ធ្វើបច្ចុប្បន្នភាពចុងក្រោយ: {% now "d M Y H:i" %}
+        </div>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 100px;">លេខវិក្កយបត្រ</th>
+                    <th>អ្នកគិតលុយ</th>
+                    <th>កាលបរិច្ឆេទ/ម៉ោង</th>
+                    <th>ស្ថានភាព</th>
+                    <th>ទឹកប្រាក់សរុប</th>
+                    <th style="text-align: right;">សកម្មភាព</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td><strong style="color: var(--primary);">#{{ order.pk|stringformat:"05d" }}</strong></td>
+                    <td>
+                        <div style="font-weight: 600;">{{ order.cashier.username }}</div>
+                        <div style="font-size: 0.75rem; color: var(--text-muted);">POS Terminal 01</div>
+                    </td>
+                    <td>
+                        <div style="font-weight: 500;">{{ order.created_at|date:"d M Y" }}</div>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">ម៉ោង {{ order.created_at|date:"H:i" }}</div>
+                    </td>
+                    <td>
+                        <span class="badge 
+                            {% if order.status == 'open' %}badge-open
+                            {% elif order.status == 'paid' %}badge-paid
+                            {% else %}badge-cancelled{% endif %}">
+                            <span style="font-size: 0.6rem;">●</span> {{ order.get_status_display }}
+                        </span>
+                    </td>
+                    <td>
+                        <span style="font-size: 1.1rem; font-weight: 800; color: var(--text-dark);">${{ order.total }}</span>
+                    </td>
+                    <td style="text-align: right; display: flex; justify-content: flex-end; gap: 8px;">
+                        <a href="{% url 'add_item' order.pk %}" class="btn btn-manage">គ្រប់គ្រង</a>
+                        {% if order.status == 'paid' %}
+                            <a href="{% url 'print_receipt' order.pk %}" class="btn btn-print">
+                                🖨️ វិក្កយបត្រ
+                            </a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="empty-state">
+                        <div style="font-size: 3rem; margin-bottom: 10px; opacity: 0.3;">📂</div>
+                        <p>មិនទាន់មានការបញ្ជាទិញក្នុងប្រព័ន្ធនៅឡើយទេ</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

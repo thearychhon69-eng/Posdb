@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ប្រព័ន្ធគ្រប់គ្រងការលក់</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f0f2f5; font-family: 'Khmer OS Battambang', sans-serif; }
+        .stat-card { border: none; border-radius: 10px; transition: transform 0.2s; }
+        .stat-card:hover { transform: translateY(-5px); }
+        .table-container { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .section-title { font-weight: bold; color: #333; border-left: 4px solid #0d6efd; padding-left: 10px; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold text-dark m-0">ផ្ទាំងគ្រប់គ្រងទិន្នន័យសង្ខេប (Inventory Dashboard)</h3>
+        <span class="badge bg-primary px-3 py-2">បច្ចុប្បន្នភាព៖ ថ្ងៃនេះ</span>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="stat-card bg-white p-4 shadow-sm h-100">
+                <h6 class="text-muted text-uppercase small fw-bold">ផលិតផលក្នុងប្រព័ន្ធសរុប</h6>
+                <h2 class="display-5 fw-bold text-primary m-0">{{ total_products }}</h2>
+                <p class="text-muted mt-2 mb-0">មុខទំនិញសកម្ម</p>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="table-container h-100">
+                <h5 class="section-title">បញ្ជីទំនិញ៖ គ្រឿងអេឡិចត្រូនិក</h5>
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ឈ្មោះទំនិញ</th>
+                            <th class="text-end">តម្លៃឯកតា</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in electronics %}
+                        <tr>
+                            <td>{{ p.name }}</td>
+                            <td class="text-end fw-bold text-dark">${{ p.price }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="2" class="text-center text-muted">មិនមានទិន្នន័យក្នុងប្រភេទនេះ</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="table-container border-top border-danger border-4">
+                <h5 class="section-title text-danger">ការព្រមាន៖ ទំនិញជិតអស់ពីស្តុក</h5>
+                <div class="list-group list-group-flush">
+                    {% for p in low_stock %}
+                    <div class="list-group-item d-flex justify-content-between align-items-center px-0">
+                        <span>{{ p.name }}</span>
+                        <span class="badge bg-danger">នៅសល់ {{ p.stock }}</span>
+                    </div>
+                    {% empty %}
+                    <p class="text-success m-0">ស្តុកទំនិញទាំងអស់មានបរិមាណគ្រប់គ្រាន់</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="table-container border-top border-success border-4">
+                <h5 class="section-title text-success">ប្រតិបត្តិការដែលបានទូទាត់រួច</h5>
+                <div class="list-group list-group-flush">
+                    {% for o in paid_orders %}
+                    <div class="list-group-item px-0">
+                        <div class="d-flex justify-content-between">
+                            <span class="fw-bold">វិក្កយបត្រ #{{ o.id }}</span>
+                            <small class="text-muted">{{ o.created_at|date:"d-M-Y" }}</small>
+                        </div>
+                        <small class="text-muted">បេឡាករ៖ {{ o.cashier }}</small>
+                    </div>
+                    {% empty %}
+                    <p class="text-muted m-0">មិនទាន់មានប្រតិបត្តិការថ្មី</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="table-container">
+                <h5 class="section-title">ព័ត៌មានលម្អិត៖ ប្រតិបត្តិការលេខ #1</h5>
+                <div class="table-responsive">
+                    <table class="table table-bordered align-middle">
+                        <thead class="bg-light">
+                            <tr class="text-secondary">
+                                <th>មុខទំនិញ</th>
+                                <th class="text-center">បរិមាណ</th>
+                                <th class="text-end">តម្លៃរាយ</th>
+                                <th class="text-end">សរុប</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in order_items %}
+                            <tr>
+                                <td>{{ item.product.name }}</td>
+                                <td class="text-center">{{ item.quantity }}</td>
+                                <td class="text-end">${{ item.unit_price }}</td>
+                                <td class="text-end fw-bold">${{ item.subtotal }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="4" class="text-center py-4 text-muted">រកមិនឃើញទិន្នន័យសម្រាប់ប្រតិបត្តិការនេះ</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
